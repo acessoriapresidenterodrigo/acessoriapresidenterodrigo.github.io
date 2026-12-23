@@ -444,8 +444,8 @@
       /* Carrossel de telefones: arrasta pro lado; cada capa é um link que
          abre o reel no Instagram em nova aba (sem embed). */
       .phone-rail {
-        display: flex; gap: 30px; justify-content: safe center;
-        margin-top: 36px; padding: 14px 4px 26px;
+        display: flex; gap: 26px; justify-content: safe center;
+        margin-top: 30px; padding: 10px 4px 20px;
         overflow-x: auto; overflow-y: hidden;
         scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
         scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -453,15 +453,15 @@
       }
       .phone-rail::-webkit-scrollbar { display: none; }
       .phone-card {
-        flex: 0 0 min(324px, 82vw);
+        flex: 0 0 min(264px, 67vw);
         scroll-snap-align: center;
       }
       .phone {
         position: relative;
         background: linear-gradient(180deg, #1a2233, #0a0f1c);
         border: 2px solid rgba(242, 239, 228, .28);
-        border-radius: 48px;
-        padding: 12px;
+        border-radius: 42px;
+        padding: 10px;
         box-shadow: 0 34px 70px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .6),
           0 18px 44px rgba(20, 80, 216, .28);
       }
@@ -469,16 +469,16 @@
         content: ""; position: absolute; right: -5px; width: 3px;
         border-radius: 2px; background: rgba(242, 239, 228, .35);
       }
-      .phone::before { top: 128px; height: 58px; }
-      .phone::after { top: 198px; height: 38px; }
+      .phone::before { top: 108px; height: 50px; }
+      .phone::after { top: 168px; height: 34px; }
       .phone .notch {
-        position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
-        width: 96px; height: 26px; border-radius: 999px;
+        position: absolute; top: 19px; left: 50%; transform: translateX(-50%);
+        width: 82px; height: 23px; border-radius: 999px;
         background: #05080f; z-index: 3; pointer-events: none;
       }
       .screen {
         position: relative; aspect-ratio: 9 / 16;
-        border-radius: 38px; overflow: hidden;
+        border-radius: 33px; overflow: hidden;
         background: #0a1730;
       }
       /* Vídeo full dentro da moldura: roda mudo em loop; o botãozinho
@@ -495,22 +495,22 @@
           linear-gradient(180deg, transparent 78%, rgba(5, 8, 15, .55) 100%);
       }
       .screen .cover-fmt {
-        position: absolute; top: 60px; left: 20px; z-index: 2; pointer-events: none;
-        font-family: "IBM Plex Mono", monospace; font-size: 10.5px; font-weight: 700;
-        letter-spacing: .18em; text-transform: uppercase; color: #fff;
+        position: absolute; top: 51px; left: 16px; z-index: 2; pointer-events: none;
+        font-family: "IBM Plex Mono", monospace; font-size: 10px; font-weight: 700;
+        letter-spacing: .16em; text-transform: uppercase; color: #fff;
         text-shadow: 0 1px 8px rgba(0, 0, 0, .8);
       }
       .screen .org-stamp {
-        position: absolute; top: 58px; right: 18px; z-index: 2; pointer-events: none;
-        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 11.5px;
-        letter-spacing: .16em; text-transform: uppercase; color: var(--green);
+        position: absolute; top: 49px; right: 14px; z-index: 2; pointer-events: none;
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 10.5px;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--green);
         border: 2.5px solid var(--green); border-radius: 6px;
-        padding: 4px 9px; transform: rotate(6deg);
+        padding: 3px 8px; transform: rotate(6deg);
         text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
       }
       .mute-btn {
-        position: absolute; right: 16px; bottom: 18px; z-index: 3;
-        width: 50px; height: 50px; border-radius: 50%; padding: 0;
+        position: absolute; right: 14px; bottom: 15px; z-index: 3;
+        width: 46px; height: 46px; border-radius: 50%; padding: 0;
         display: grid; place-items: center; cursor: pointer;
         background: rgba(5, 8, 15, .62); color: #fff;
         border: 1.5px solid rgba(255, 255, 255, .65);
@@ -531,18 +531,18 @@
         background: rgba(255, 255, 255, .22); pointer-events: none;
       }
       .screen .progress i { display: block; height: 100%; width: 0; background: var(--gold); }
-      .phone-meta { padding: 20px 6px 0; text-align: center; }
+      .phone-meta { padding: 16px 6px 0; text-align: center; }
       .phone-meta .fmt {
-        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 700;
-        letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+        font-family: "IBM Plex Mono", monospace; font-size: 11px; font-weight: 700;
+        letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
       }
       .phone-meta .title {
-        font-family: "Anton", sans-serif; font-size: 27px; line-height: 1.05;
-        text-transform: uppercase; margin-top: 8px;
+        font-family: "Anton", sans-serif; font-size: 24px; line-height: 1.05;
+        text-transform: uppercase; margin-top: 7px;
       }
       .phone-meta .views {
         font-family: "Anton", sans-serif; color: var(--gold);
-        font-size: 42px; line-height: 1; margin-top: 13px;
+        font-size: 38px; line-height: 1; margin-top: 11px;
         font-variant-numeric: tabular-nums;
       }
       .phone-meta .views small {
@@ -555,11 +555,11 @@
       }
       .phone-meta .shares span { color: var(--muted); font-weight: 600; }
       .phone-link {
-        display: inline-block; margin-top: 14px;
+        display: inline-block; margin-top: 12px;
         font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 700;
         color: var(--ink); text-decoration: none;
         border: 1.5px solid rgba(242, 239, 228, .45); border-radius: 999px;
-        padding: 10px 18px; min-height: 44px;
+        padding: 9px 16px; min-height: 44px;
       }
       .phone-link:hover { border-color: var(--gold); color: var(--gold); }
       .rail-controls {
