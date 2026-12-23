@@ -90,7 +90,9 @@
         .brand .sub { font-size: 7.5px; letter-spacing: .1em; white-space: normal; }
         .topbar .btn { padding: 10px 13px; font-size: 12px; }
       }
-      .btn:focus-visible, .format:focus-visible, .copy:focus-visible {
+      .btn:focus-visible, .format:focus-visible, .copy:focus-visible,
+      .rail-btn:focus-visible, .rail-dot:focus-visible, .phone-link:focus-visible,
+      .phone-rail:focus-visible {
         outline: 3px solid var(--gold); outline-offset: 2px;
       }
 
@@ -439,42 +441,149 @@
       .format[aria-pressed="true"] .aprovado { opacity: .9; }
       .format[aria-pressed="true"] .pick { border-style: solid; border-color: var(--blue-deep); color: var(--blue-deep); font-weight: 700; }
 
-      .reels { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; margin-top: 32px; }
-      @media (max-width: 760px) { .reels { grid-template-columns: 1fr; } }
-      .reel {
-        position: relative; overflow: hidden;
-        background: rgba(8, 16, 32, .72);
-        border: 1.5px solid var(--line); border-radius: 14px;
-        padding: 26px 26px 22px;
+      /* Carrossel de telefones: arrasta pro lado, clica e dá play no embed. */
+      .phone-rail {
+        display: flex; gap: 30px; justify-content: safe center;
+        margin-top: 36px; padding: 14px 4px 26px;
+        overflow-x: auto; overflow-y: hidden;
+        scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
       }
-      .reel .play {
-        display: grid; place-items: center;
-        width: 52px; height: 52px; border-radius: 50%;
-        border: 2.5px solid var(--gold); color: var(--gold);
-        margin-bottom: 18px;
+      .phone-rail::-webkit-scrollbar { display: none; }
+      .phone-card {
+        flex: 0 0 min(324px, 82vw);
+        scroll-snap-align: center;
       }
-      .reel .play svg { width: 20px; height: 20px; margin-left: 3px; }
-      .reel .title {
-        font-family: "Anton", sans-serif; font-size: clamp(28px, 5vw, 40px);
-        line-height: 1.02; text-transform: uppercase;
+      .phone {
+        position: relative;
+        background: linear-gradient(180deg, #1a2233, #0a0f1c);
+        border: 2px solid rgba(242, 239, 228, .28);
+        border-radius: 48px;
+        padding: 12px;
+        box-shadow: 0 34px 70px rgba(0, 0, 0, .6), 0 0 0 1px rgba(0, 0, 0, .6),
+          0 18px 44px rgba(20, 80, 216, .28);
       }
-      .reel .plays {
-        font-family: "Anton", sans-serif; color: var(--gold);
-        font-size: clamp(44px, 8vw, 68px); line-height: 1; margin-top: 16px;
-        font-variant-numeric: tabular-nums;
+      .phone::before, .phone::after {
+        content: ""; position: absolute; right: -5px; width: 3px;
+        border-radius: 2px; background: rgba(242, 239, 228, .35);
       }
-      .reel .plays small {
-        display: block; font-family: "IBM Plex Mono", monospace;
-        font-size: 12px; font-weight: 600; letter-spacing: .18em;
-        text-transform: uppercase; color: var(--muted); margin-top: 8px;
+      .phone::before { top: 128px; height: 58px; }
+      .phone::after { top: 198px; height: 38px; }
+      .phone .notch {
+        position: absolute; top: 22px; left: 50%; transform: translateX(-50%);
+        width: 96px; height: 26px; border-radius: 999px;
+        background: #05080f; z-index: 3; pointer-events: none;
       }
-      .reel .org-stamp {
-        position: absolute; top: 22px; right: 20px;
-        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 12px;
+      .screen {
+        position: relative; aspect-ratio: 9 / 16;
+        border-radius: 38px; overflow: hidden;
+        background: #0a1730;
+      }
+      .screen iframe {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        border: 0; display: block; z-index: 2;
+      }
+      /* Capa atrás do embed: aparece enquanto carrega e se o iframe for bloqueado. */
+      .screen .cover {
+        position: absolute; inset: 0; z-index: 1;
+        display: flex; flex-direction: column; justify-content: flex-end;
+        padding: 64px 22px 26px;
+        background:
+          radial-gradient(420px 300px at 80% 0%, rgba(30, 155, 255, .5), transparent 65%),
+          linear-gradient(180deg, #1450d8, #081226 78%);
+        color: #fff; text-decoration: none;
+      }
+      .screen .cover .org-stamp {
+        position: absolute; top: 58px; right: 18px;
+        font-family: "IBM Plex Mono", monospace; font-weight: 700; font-size: 11.5px;
         letter-spacing: .16em; text-transform: uppercase; color: var(--green);
         border: 2.5px solid var(--green); border-radius: 6px;
-        padding: 4px 10px; transform: rotate(6deg); opacity: .9;
+        padding: 4px 9px; transform: rotate(6deg);
       }
+      .screen .cover .play {
+        display: grid; place-items: center;
+        width: 68px; height: 68px; border-radius: 50%;
+        background: var(--gold); color: #141414;
+        box-shadow: 0 14px 34px rgba(0, 0, 0, .45);
+        margin-bottom: auto; margin-top: 26%;
+        align-self: center;
+      }
+      .screen .cover .play svg { width: 26px; height: 26px; margin-left: 4px; }
+      .screen .cover .cover-title {
+        font-family: "Anton", sans-serif; font-size: 30px; line-height: 1.04;
+        text-transform: uppercase;
+      }
+      .screen .cover .cover-views {
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 600;
+        color: var(--gold); margin-top: 9px; letter-spacing: .06em;
+      }
+      .phone-meta { padding: 20px 6px 0; text-align: center; }
+      .phone-meta .fmt {
+        font-family: "IBM Plex Mono", monospace; font-size: 11.5px; font-weight: 700;
+        letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+      }
+      .phone-meta .title {
+        font-family: "Anton", sans-serif; font-size: 27px; line-height: 1.05;
+        text-transform: uppercase; margin-top: 8px;
+      }
+      .phone-meta .views {
+        font-family: "Anton", sans-serif; color: var(--gold);
+        font-size: 42px; line-height: 1; margin-top: 13px;
+        font-variant-numeric: tabular-nums;
+      }
+      .phone-meta .views small {
+        display: block; font-family: "IBM Plex Mono", monospace;
+        font-size: 11.5px; font-weight: 600; letter-spacing: .16em;
+        text-transform: uppercase; color: var(--muted); margin-top: 7px;
+      }
+      .phone-meta .shares {
+        margin-top: 10px; font-size: 14.5px; font-weight: 700; color: var(--ink);
+      }
+      .phone-meta .shares span { color: var(--muted); font-weight: 600; }
+      .phone-link {
+        display: inline-block; margin-top: 14px;
+        font-family: "IBM Plex Mono", monospace; font-size: 13px; font-weight: 700;
+        color: var(--ink); text-decoration: none;
+        border: 1.5px solid rgba(242, 239, 228, .45); border-radius: 999px;
+        padding: 10px 18px; min-height: 44px;
+      }
+      .phone-link:hover { border-color: var(--gold); color: var(--gold); }
+      .rail-controls {
+        display: flex; align-items: center; gap: 16px; margin-top: 4px;
+      }
+      .rail-hint {
+        font-family: "IBM Plex Mono", monospace; font-size: 12.5px; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+      }
+      .rail-dots { display: flex; gap: 8px; margin-left: auto; }
+      .rail-dot {
+        width: 44px; height: 44px; padding: 0; border: 0; background: transparent;
+        cursor: pointer; display: grid; place-items: center;
+      }
+      .rail-dot i {
+        display: block; width: 26px; height: 5px; border-radius: 999px;
+        background: rgba(242, 239, 228, .28); transition: background .15s ease;
+      }
+      .rail-dot[aria-current="true"] i { background: var(--gold); }
+      .rail-arrows { display: flex; gap: 10px; }
+      .rail-btn {
+        width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+        display: grid; place-items: center;
+        background: rgba(8, 16, 32, .72); color: var(--ink);
+        border: 1.5px solid var(--line); font: inherit;
+      }
+      .rail-btn:hover { border-color: var(--gold); color: var(--gold); }
+      .rail-btn svg { width: 20px; height: 20px; }
+      @media (max-width: 640px) {
+        .phone-rail { gap: 20px; justify-content: flex-start; }
+        .rail-controls { gap: 8px; }
+        .rail-hint { letter-spacing: .04em; font-size: 11px; white-space: nowrap; }
+        .rail-dots { gap: 2px; }
+        .rail-dot { width: 34px; }
+        .rail-dot i { width: 20px; }
+      }
+
       .curve {
         margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: baseline;
         border-top: 1px dashed rgba(255, 196, 0, .4); padding-top: 18px;
@@ -608,7 +717,8 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .tape .track, .seal .ring { animation: none; }
-        .bar i, .format { transition: none; }
+        .bar i, .format, .rail-dot i { transition: none; }
+        .phone-rail { scroll-behavior: auto; }
       }
     </style>
   </head>
@@ -723,23 +833,93 @@
         <h2 id="h-virais">Orgânico que já viralizou</h2>
         <p class="body-copy">
           Não é promessa de entrega: é o que já aconteceu no feed, <strong>sem publi e
-          sem ninguém pagando pra rodar</strong>. A marca não entra num formato de teste —
-          entra no mesmo humor que o povo já manda um pro outro.
+          sem ninguém pagando pra rodar</strong>. Três vídeos, três formatos que o
+          Presidente faz: <strong>conversa na cadeira da barbearia, academia e caixinha
+          de pergunta</strong>. Arrasta pro lado e aperta o play — roda aqui mesmo.
         </p>
 
-        <div class="reels">
-          <article class="reel">
-            <span class="org-stamp" aria-hidden="true">Orgânico</span>
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span>
-            <div class="title">Reel “Poeteiro”</div>
-            <div class="plays">≈1,18 mi<small>plays no Instagram</small></div>
+        <div class="phone-rail" id="phone-rail" tabindex="0" role="region"
+             aria-label="Vídeos do @presidenterodrigo — arrasta pro lado pra ver os três">
+          <article class="phone-card">
+            <div class="phone">
+              <span class="notch" aria-hidden="true"></span>
+              <div class="screen">
+                <a class="cover" href="https://www.instagram.com/reel/DgShuKHyTRg/" target="_blank" rel="noopener" aria-label="Assistir “Poeteiro” no Instagram">
+                  <span class="org-stamp" aria-hidden="true">Orgânico</span>
+                  <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span>
+                  <span class="cover-title">Poeteiro</span>
+                  <span class="cover-views">1,1 mi visualizações</span>
+                </a>
+                <iframe data-src="https://www.instagram.com/reel/DgShuKHyTRg/embed/" title="Vídeo “Poeteiro” do @presidenterodrigo no Instagram"
+                        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                        referrerpolicy="no-referrer" loading="lazy" scrolling="no" allowfullscreen></iframe>
+              </div>
+            </div>
+            <div class="phone-meta">
+              <div class="fmt">Na cadeira da barbearia</div>
+              <div class="title">Poeteiro</div>
+              <div class="views">1,1 mi<small>visualizações</small></div>
+              <a class="phone-link" href="https://www.instagram.com/reel/DgShuKHyTRg/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+            </div>
           </article>
-          <article class="reel">
-            <span class="org-stamp" aria-hidden="true">Orgânico</span>
-            <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span>
-            <div class="title">“Vamos perder? Pra BYD?”</div>
-            <div class="plays">+110 mil<small>views no Instagram</small></div>
+          <article class="phone-card">
+            <div class="phone">
+              <span class="notch" aria-hidden="true"></span>
+              <div class="screen">
+                <a class="cover" href="https://www.instagram.com/reel/Dgs6zktTAMH/" target="_blank" rel="noopener" aria-label="Assistir “Me quebrou no final” no Instagram">
+                  <span class="org-stamp" aria-hidden="true">Orgânico</span>
+                  <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span>
+                  <span class="cover-title">Me quebrou no final</span>
+                  <span class="cover-views">437 mil visualizações</span>
+                </a>
+                <iframe data-src="https://www.instagram.com/reel/Dgs6zktTAMH/embed/" title="Vídeo de academia “Me quebrou no final” do @presidenterodrigo no Instagram"
+                        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                        referrerpolicy="no-referrer" loading="lazy" scrolling="no" allowfullscreen></iframe>
+              </div>
+            </div>
+            <div class="phone-meta">
+              <div class="fmt">Academia · lifestyle</div>
+              <div class="title">@dracko.lv me quebrou no final</div>
+              <div class="views">437 mil<small>visualizações</small></div>
+              <a class="phone-link" href="https://www.instagram.com/reel/Dgs6zktTAMH/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+            </div>
           </article>
+          <article class="phone-card">
+            <div class="phone">
+              <span class="notch" aria-hidden="true"></span>
+              <div class="screen">
+                <a class="cover" href="https://www.instagram.com/reel/DgqXAa8TZtM/" target="_blank" rel="noopener" aria-label="Assistir “Ainda tô indeciso” no Instagram">
+                  <span class="org-stamp" aria-hidden="true">Orgânico</span>
+                  <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span>
+                  <span class="cover-title">Ainda tô indeciso</span>
+                  <span class="cover-views">400 mil visualizações</span>
+                </a>
+                <iframe data-src="https://www.instagram.com/reel/DgqXAa8TZtM/embed/" title="Vídeo “Ainda tô indeciso”, respondendo caixinha de pergunta, do @presidenterodrigo no Instagram"
+                        sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                        referrerpolicy="no-referrer" loading="lazy" scrolling="no" allowfullscreen></iframe>
+              </div>
+            </div>
+            <div class="phone-meta">
+              <div class="fmt">Caixinha de pergunta</div>
+              <div class="title">Ainda tô indeciso</div>
+              <div class="views">400 mil<small>visualizações</small></div>
+            <p class="shares">76,7 mil <span>compartilhamentos</span></p>
+              <a class="phone-link" href="https://www.instagram.com/reel/DgqXAa8TZtM/" target="_blank" rel="noopener">Ver no Instagram ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="rail-controls">
+          <span class="rail-hint">Arrasta pro lado →</span>
+          <div class="rail-dots" id="rail-dots" role="group" aria-label="Ir pra um vídeo"></div>
+          <div class="rail-arrows">
+            <button type="button" class="rail-btn" id="rail-prev" aria-label="Vídeo anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="rail-btn" id="rail-next" aria-label="Próximo vídeo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
         </div>
 
         <p class="curve">
@@ -1105,6 +1285,74 @@
           b.addEventListener("click", function () { setFormat(b.getAttribute("data-format")); });
         });
         setFormat("Reel");
+
+        /* Carrossel de telefones: monta os embeds do Instagram só quando a
+           seção chega perto da tela, e liga setas/bolinhas ao arrastar. */
+        var rail = document.getElementById("phone-rail");
+        if (rail) {
+          var frames = rail.querySelectorAll("iframe[data-src]");
+          function mountFrames() {
+            frames.forEach(function (f) {
+              if (!f.src) f.src = f.getAttribute("data-src");
+            });
+          }
+          if ("IntersectionObserver" in window) {
+            var fio = new IntersectionObserver(function (entries) {
+              if (entries.some(function (e) { return e.isIntersecting; })) {
+                mountFrames(); fio.disconnect();
+              }
+            }, { rootMargin: "700px 0px" });
+            fio.observe(rail);
+          } else {
+            mountFrames();
+          }
+
+          var cards = rail.querySelectorAll(".phone-card");
+          var dotsBox = document.getElementById("rail-dots");
+          var dots = [];
+          cards.forEach(function (card, i) {
+            var d = document.createElement("button");
+            d.type = "button";
+            d.className = "rail-dot";
+            d.setAttribute("aria-label", "Vídeo " + (i + 1) + " de " + cards.length);
+            d.innerHTML = "<i></i>";
+            d.addEventListener("click", function () { goTo(i); });
+            dotsBox.appendChild(d);
+            dots.push(d);
+          });
+          function current() {
+            var mid = rail.scrollLeft + rail.clientWidth / 2;
+            var best = 0, bestDist = Infinity;
+            cards.forEach(function (card, i) {
+              var c = card.offsetLeft + card.offsetWidth / 2;
+              var dist = Math.abs(c - mid);
+              if (dist < bestDist) { bestDist = dist; best = i; }
+            });
+            return best;
+          }
+          function paintDots() {
+            var cur = current();
+            dots.forEach(function (d, i) {
+              d.setAttribute("aria-current", i === cur ? "true" : "false");
+            });
+          }
+          function goTo(i) {
+            var card = cards[Math.max(0, Math.min(i, cards.length - 1))];
+            rail.scrollTo({
+              left: card.offsetLeft - (rail.clientWidth - card.offsetWidth) / 2,
+              behavior: reduced ? "auto" : "smooth"
+            });
+          }
+          var ticking = false;
+          rail.addEventListener("scroll", function () {
+            if (ticking) return;
+            ticking = true;
+            requestAnimationFrame(function () { paintDots(); ticking = false; });
+          }, { passive: true });
+          document.getElementById("rail-prev").addEventListener("click", function () { goTo(current() - 1); });
+          document.getElementById("rail-next").addEventListener("click", function () { goTo(current() + 1); });
+          paintDots();
+        }
 
         var copyBtn = document.getElementById("copy-btn");
         var copyLabel = document.getElementById("copy-label");
