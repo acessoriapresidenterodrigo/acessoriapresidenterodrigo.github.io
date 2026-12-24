@@ -76,6 +76,12 @@
         text-align: center;
       }
       .btn:active { transform: translateY(1px); }
+      .btn.whatsapp {
+        background: linear-gradient(180deg, #2ee06f, #128c7e);
+        color: #04150c;
+        box-shadow: 0 8px 28px rgba(37, 211, 102, .4);
+      }
+      .btn.whatsapp svg { width: 22px; height: 22px; flex: none; }
       .btn.ghost {
         background: transparent; color: var(--ink);
         border: 1.5px solid rgba(242, 239, 228, .55);
@@ -767,6 +773,7 @@
             manda um pro outro no grupo.
           </p>
           <div class="hero-ctas">
+            <a class="btn whatsapp" href="https://wa.me/5521984932459?text=Fala%2C%20Presidente!%20Vim%20pelo%20link%20de%20parcerias%20e%20quero%20saber%20sobre%20publi." target="_blank" rel="noopener" aria-label="Falar no WhatsApp: (21) 98493-2459"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>Falar no WhatsApp</a>
             <a class="btn" id="mail-btn-hero" href="mailto:acessoriapresidenterodrigo@gmail.com">Protocolar parceria</a>
             <a class="btn ghost" href="#numeros">Ver os números</a>
           </div>
@@ -1119,16 +1126,18 @@
         <p class="kicker">Trâmite</p>
         <h2 id="h-como-fecha">Como fecha, sem burocracia de verdade</h2>
         <p class="body-copy">
-          Tudo passa pelo e-mail da assessoria. Três passos e a pauta tá aprovada.
+          Tudo passa pela assessoria — WhatsApp ou e-mail, do jeito que for mais
+          rápido pra você. Três passos e a pauta tá aprovada.
         </p>
 
         <div class="steps">
           <div class="step">
             <span class="n" aria-hidden="true">1</span>
             <h3>Protocola</h3>
-            <p>Manda um e-mail pra <strong>acessoriapresidenterodrigo@gmail.com</strong>
-            contando a marca, o formato (reel, stories ou colab), o prazo e o
-            orçamento. O botão aqui embaixo já abre o e-mail montado.</p>
+            <p>Chama no WhatsApp <strong>(21) 98493-2459</strong> ou manda um e-mail pra
+            <strong>acessoriapresidenterodrigo@gmail.com</strong> contando a marca, o
+            formato (reel, stories ou colab), o prazo e o orçamento. Os botões aqui
+            embaixo já abrem a conversa montada.</p>
           </div>
           <div class="step">
             <span class="n" aria-hidden="true">2</span>
@@ -1154,12 +1163,13 @@
         <div class="contact-grid">
           <div>
             <p class="body-copy">
-              Manda um e-mail pra assessoria contando <strong>o formato, o prazo e o
-              orçamento</strong> que vocês têm em mente, que a gente retorna com a
-              proposta certinha. O ofício ao lado é só o modelo — o botão já abre o
-              e-mail preenchido.
+              Chama no WhatsApp ou manda um e-mail pra assessoria contando
+              <strong>o formato, o prazo e o orçamento</strong> que vocês têm em mente,
+              que a gente retorna com a proposta certinha. O ofício ao lado é só o
+              modelo — os botões já abrem a conversa preenchida.
             </p>
             <div class="contact-actions">
+              <a class="btn whatsapp" href="https://wa.me/5521984932459?text=Fala%2C%20Presidente!%20Vim%20pelo%20link%20de%20parcerias%20e%20quero%20saber%20sobre%20publi." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp: (21) 98493-2459"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>WhatsApp · (21) 98493-2459</a>
               <a class="btn" id="mail-btn" href="mailto:acessoriapresidenterodrigo@gmail.com">Protocolar por e-mail</a>
               <button type="button" class="copy" id="copy-btn" aria-label="Copiar e-mail da assessoria">
                 <span id="copy-label">acessoriapresidenterodrigo@gmail.com</span>
